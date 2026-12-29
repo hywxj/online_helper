@@ -1,19 +1,18 @@
 {
   "id": "graduate-xuetangx",
   "name": "学堂在线研究生院",
-  "version": 1,
+  "version": 2,
   "match": ["graduate.xuetangx.com"],
   "advance": {
     "navItem": {
-      "item": ".menu-content-item",
-      "activeClass": "is-active",
-      "idPattern": "^unit-item-(\\d+)$",
-      "hrefFromId": true,
-      "tag": ".item-type",
-      "title": ".item-name",
-      "videoTagText": "视频",
+      "item": ".listScroll div.title",
+      "activeClass": "active",
+      "tag": "i.iconfont.left",
+      "title": ".titlespan",
+      "videoTagText": "\ue65c",
       "progress": null
-    }
+    },
+    "nextUnit": ".control p.next"
   },
-  "note": "目录项自带 id=\"unit-item-<视频id>\"，而当前页地址里就是同一个视频 id；折叠章节里的项是 display:none（每个叶子外面套了一层自己的 .menu-content，只有当前项那层展开），点隐藏元素能否触发没有保证，所以用 hrefFromId 直接从 id 反推下一个视频地址跳过去，最确定。"
+  "note": "2026-12 页面改版后的结构：目录在 .listScroll 里，每个叶子是 li > div.title > span.titlespan；当前正在学的一项由 div.title.active 标出，click 监听挂在 li 上（点内部 span 会冒泡上去）。条目类型只体现在 i.iconfont.left 的图标字形上：U+E65C=视频、U+E65D=课件、U+E663=讨论、U+E648=作业、U+E656=测试，所以 videoTagText 用视频图标的字符来筛掉非视频项。旧版的 .menu-content-item / #unit-item-<id> 已不存在。右侧播放器下方另有 .control p.next，作为找不到 active 时的兜底。"
 }
